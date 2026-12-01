@@ -31,17 +31,17 @@ Perform these steps on CL1.
 1. In Windows Admin Center, on the connections page, click **Add**.
 1. In the panel **Add or create resources**, under **Server**, click **Add**.
 1. In the panel, click the tab **Search Active Directory**.
-1. On tab Search Active Directory, enter **VN\*** and click **Search**.
+1. On tab Search Active Directory, enter **VN** and click **Search**.
 1. To the left of the column header **Name** activate the checkbox to select all servers starting with VN and click **Add**.
 1. In Windows Admin Center, on the connections page, click **Add**.
 1. In the panel **Add or create resources**, under **Server**, click **Add**.
 1. In the panel, click the tab **Search Active Directory**.
-1. On tab Search Active Directory, enter **PM\*** and click **Search**.
+1. On tab Search Active Directory, enter **PM** and click **Search**.
 1. To the left of the column header **Name** activate the checkbox to select all servers starting with PM and click **Add**.
 1. In Windows Admin Center, on the connections page, click **Add**.
 1. In the panel **Add or create resources**, under **Windows PCs**, click **Add**.
 1. In the panel, click the tab **Search Active Directory**.
-1. On tab Search Active Directory, enter **CL\*** and click **Search**.
+1. On tab Search Active Directory, enter **CL** and click **Search**.
 1. To the left of the column header **Name** activate the checkbox to select all computers starting with CL and click **Add**.
 1. In Windows Admin Center, click the icon **Settings**.
 1. In Settings, click **Extensions**.
