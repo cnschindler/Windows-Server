@@ -334,7 +334,8 @@ Perform this task on CL1.
 
    The **Usage** of the physical disk will change to **Retired**.
 
-1. In **Server Manager**, **Storage Pools**, under **STORAGE POOLS**, ensure **Pool1** is selected. Under **PHYSICAL DISKS** in the context menu of the disk with the **Usage** of **Retired**, click **Remove Disk**.
+1. Under **VIRTUAL DISKS** right click the virtual disk and select **Repair Virtual Disk**. Wait for the repair to complete...
+1. Under **PHYSICAL DISKS** in the context menu of the disk with the **Usage** of **Retired**, click **Remove Disk**.
 1. In the message box Remove Physical Disk, click **Yes**.
 1. In the message box Remove Physical Disk, click **OK**.
 
