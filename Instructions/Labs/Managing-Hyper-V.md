@@ -160,7 +160,7 @@ Peform this task on CL1.
 1. In Terminal, on PM-SRV1, create a new folder **C:\\Hyper-V\\PM-SRV21**.
 
     ````powershell
-    Invoke-Command -ComputerName PM-SRV1 -ScriptBlock { 
+    Invoke-Command -ComputerName PM-SRV1 -ScriptBlock {
         New-Item -Path C:\Hyper-V\ -Name PM-SRV21 -ItemType Directory
     }
     ````
@@ -482,7 +482,7 @@ Perform this task on CL1.
 1. In Settings for PM-SRV20 on PM-SRV1, click **Network Adapter**.
 1. Under Network Adapter, under **Virtual switch**, click **Internal** and click **OK**.
 
-Repeat from from step 6 for PM-SRV21.
+Repeat from step 6 for PM-SRV21.
 
 ### Task 5: Verify the functionality of an internal virtual switch
 
