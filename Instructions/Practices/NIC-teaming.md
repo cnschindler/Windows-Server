@@ -3,51 +3,46 @@
 ## Required VMs
 
 * VN1-SRV1
-* PM-SRV3
+* PM-SRV1
 * CL1
 
 ## Task
 
-On PM-SRV3, configure the network adapters in a team and assign it the IP address 10.1.200.26.
+On PM-SRV20, add a second network adapter, configure the network adapters in a team and assign it the IP address 10.1.200.26.
 
 ## Instructions
 
-Perform this task on the host.
+Perform this task on the CL1.
 
 1. Open **Hyper-V Manager**.
-1. In Hyper-V Manager, click the name of your computer.
-1. Under Virtual Machines, in the context menu of **PM-SRV3**, click **Settings...**
-1. In Settings for PM-SRV3, expand the first **Network Adapter** and click **Advanced Features**.
+1. In Hyper-V Manager, click on **PM-SRV1**.
+1. Under Virtual Machines, in the context menu of **PM-SRV20**, click **Settings...**
+1. In Settings for PM-SRV20, click on **Add Hardware**, select **Network Adapter** from the menu in the right hand side and click **Add**
+1. Click on the first **Network Adapter** and make sure that it is connected to the virtual switch **External**
+1. Expand the network adapter and click **Advanced Features**.
 1. Under **NIC Teaming** (you might have to scroll down), activate **Enable this network adapter to be part of a team in guest operating system**.
-
-Repeat from step 4 for the second network adapter.
-
-Perform this task on CL1.
-
-Note: When adding network adapters to the team you wil receive an error message "Faulted - the virtual switch lacks external connectivity".
-This is expected and should be ignored as NIC teaming isn't supported with Hyper-V internal or private switches
-
+1. Repeat steps 5 to 7 for the second network adapter
 1. Open **Server Manager**.
 1. In Server Manager, click **All Servers**.
-1. Under All Servers, in the context-menu of **PM-SRV3**, click **Configure NIC Teaming**.
+1. Under All Servers, in the context-menu of **PM-SRV20**, click **Configure NIC Teaming**.
 1. In NIC Teaming, under **TEAMS**, click **TASKS**, **New Team**.
-1. In NIC Teaming, under **Team name**, type **Perimeter**. Under **Member adapters**, activate **Perimeter1**. Click **Additional Properties**. Review the additional properties and click **OK**.
+1. In NIC Teaming, under **Team name**, type **Team1**. Under **Member adapters**, activate **Ethernet 2**. Click **Additional Properties**. Review the additional properties and click **OK**.
 
     > Leave at least one adapter out of the team to not loose the remote connection to the server.
 
 1. Close **NIC Teaming**.
 1. Close **Server Manager**.
 1. Open **Terminal**.
-1. Open a CIM session to **PM-SRV3**.
+1. Open a CIM session to **PM-SRV20**.
 
     ````powershell
-    $cimSession = New-CimSession PM-SRV3
+    $cimSession = New-CimSession PM-SRV20
     ````
 
-1. Assign IP address **10.1.200.26/24** and default gateway **10.1.200.1** to **Perimeter**.
+1. Assign IP address **10.1.200.26/24** and default gateway **10.1.200.1** to **Team1**.
 
     ````powershell
-    $interfaceAlias = 'Perimeter'
+    $interfaceAlias = 'Team1'
     New-NetIPAddress `
         -InterfaceAlias $interfaceAlias `
         -IPAddress 10.1.200.26 `
@@ -57,7 +52,7 @@ This is expected and should be ignored as NIC teaming isn't supported with Hyper
         -CimSession $cimSession
     ````
 
-1. Set the DNS server address **10.1.1.8** for **Perimeter**.
+1. Set the DNS server address **10.1.1.8** for **Team1**.
 
     ````powershell
     Set-DnsClientServerAddress `
@@ -80,7 +75,5 @@ This is expected and should be ignored as NIC teaming isn't supported with Hyper
 
 1. Open **Server Manager**.
 1. In Server Manager, click **All Servers**.
-1. Under All Servers, in the context-menu of **PM-SRV3**, click **Configure NIC Teaming**.
-1. In NIC Teaming, under **TEAMS**, click **Perimeter**. Under **ADAPTERS AND INTERFACES**, on tab **Network Adapters**, under **Available to be added to a team (1)**, in the context-menu of **Permieter0**, click **Add to Team "Perimeter"**.
-
-Note: Because NIC teaming in virtual machines is only supported with external virtual switches, you will not see any gains in performance or fault-tolerance. The purpose of this practice is to demonstrate the configuration of NIC teaming in general.
+1. Under All Servers, in the context-menu of **PM-SRV20**, click **Configure NIC Teaming**.
+1. In NIC Teaming, under **TEAMS**, click **Perimeter**. Under **ADAPTERS AND INTERFACES**, on tab **Network Adapters**, under **Available to be added to a team (1)**, in the context-menu of **Ethernet**, click **Add to Team "Perimeter"**.
