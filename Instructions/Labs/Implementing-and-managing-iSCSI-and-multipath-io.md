@@ -127,7 +127,7 @@ Perform these steps on CL1.
       -ItemType Directory
    ````
 
-1. In the new directory, create two new iSCSI virtual disks.
+1. In the new directory, create four new iSCSI virtual disks.
 
    | File name              | Size   |
    |------------------------|--------|
