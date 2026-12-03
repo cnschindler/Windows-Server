@@ -188,7 +188,6 @@ Perform these steps on CL1.
    | Disk size | Drive letter | File system label |
    |-----------|--------------|-------------------|
    | 1 GB      | D            | Quorum            |
-   | 10 GB     | E            | WAC               |
    | 80 GB     | F            | Hyper-V           |
    | 100 MB    | G            | Witness Shares    |
 
